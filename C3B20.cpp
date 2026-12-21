@@ -13,9 +13,15 @@ int main()
     cin >> LuaChon;
     switch (LuaChon)
     {
-    case 1: TocDo = 1100; break;
-    case 2: TocDo = 4900; break;
-    case 3: TocDo = 16400; break;
+    case 1:
+        TocDo = 1100;
+        break;
+    case 2:
+        TocDo = 4900;
+        break;
+    case 3:
+        TocDo = 16400;
+        break;
     default:
         cout << "Lua chon khong hop le";
         return 0;

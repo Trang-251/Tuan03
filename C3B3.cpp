@@ -11,6 +11,7 @@ int main() {
     } else if (ngay * thang == nam) {
         cout << "Ngay phep thuat.";
     } else {
+
         cout << "Khong phai ngay phep thuat.";
     }
     return 0;
