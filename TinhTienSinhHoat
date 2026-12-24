@@ -1,0 +1,136 @@
+#include <iostream>
+#include <string>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+    const double GIA1 = 1984, GIA2 = 2050, GIA3 = 2380;
+    const double THUE_GTGT = 0.08;
+    int luaChon, dau, cuoi, soDien;
+    int bac1 = 0, bac2 = 0, bac3 = 0;
+    double tien1, tien2, tien3, tienDien, thue, tong;
+    string phanDu;
+
+    cout << "1. Tinh tien dien\n";
+    cout << "2. Xem bang gia\n";
+    cout << "3. Tra cuu bac gia\n";
+    cout << "0. Thoat\n";
+    cout << "Nhap lua chon: ";
+    cin >> luaChon;
+    getline(cin, phanDu);
+    if (cin.fail() || phanDu.find_first_not_of(" \t") != string::npos)
+    {
+        cout << "Lua chon khong hop le\n";
+        return 0;
+    }
+
+    switch (luaChon)
+    {
+        case 1:
+            // Buoc 1: Nếu nhập sai.
+            cout << "Nhap chi so dau: ";
+            cin >> dau;
+            getline(cin, phanDu);
+            if (cin.fail() || phanDu.find_first_not_of(" \t") != string::npos)
+            {
+                cout << "Chi so dau khong hop le\n";
+                break;
+            }
+            if (dau < 0)
+            {
+                cout << "Chi so dau khong duoc am\n";
+                break;
+            }
+
+            cout << "Nhap chi so cuoi: ";
+            cin >> cuoi;
+            getline(cin, phanDu);
+            if (cin.fail() || phanDu.find_first_not_of(" \t") != string::npos)
+            {
+                cout << "Chi so cuoi khong hop le\n";
+                break;
+            }
+            if (cuoi < 0)
+            {
+                cout << "Chi so cuoi khong duoc am\n";
+                break;
+            }
+            if (cuoi < dau)
+            {
+                cout << "Chi so cuoi nho hon chi so dau\n";
+                break;
+            }
+
+            // Buoc 2: Chia số điện theo từng bậc.
+            soDien = cuoi - dau;
+            if (soDien <= 50)
+                bac1 = soDien;
+            else if (soDien <= 100)
+            {
+                bac1 = 50;
+                bac2 = soDien - 50;
+            }
+            else
+            {
+                bac1 = 50;
+                bac2 = 50;
+                bac3 = soDien - 100;
+            }
+
+            // Buoc 3: Chỉ làm tròn tổng tiền sau khi cộng thuế.
+            tien1 = bac1 * GIA1;
+            tien2 = bac2 * GIA2;
+            tien3 = bac3 * GIA3;
+            tienDien = tien1 + tien2 + tien3;
+            thue = tienDien * THUE_GTGT;
+            tong = round(tienDien + thue);
+
+            // Buoc 4: In hóa đơn.
+            cout << fixed << setprecision(0);
+            cout << "So dien tieu thu: " << soDien << " kWh\n";
+            cout << "Bac 1: " << bac1 << " kWh x " << GIA1 << " = " << tien1 << endl;
+            cout << "Bac 2: " << bac2 << " kWh x " << GIA2 << " = " << tien2 << endl;
+            cout << "Bac 3: " << bac3 << " kWh x " << GIA3 << " = " << tien3 << endl;
+            cout << "Tien dien: " << tienDien << endl;
+            cout << "Thue GTGT 8%: " << setprecision(2) << thue << endl;
+            cout << "Tong phai tra: " << setprecision(0) << tong << " dong\n";
+            break;
+
+        case 2:
+            cout << "Bac 1: 1-50 kWh, gia " << GIA1 << endl;
+            cout << "Bac 2: 51-100 kWh, gia " << GIA2 << endl;
+            cout << "Bac 3: Tu 101 kWh, gia " << GIA3 << endl;
+            cout << "Thue GTGT: 8%\n";
+            cout << "Lam tron tong phai tra den dong, tu 0.5 lam tron len\n";
+            break;
+
+        case 3:
+            cout << "Nhap so kWh: ";
+            cin >> soDien;
+            getline(cin, phanDu);
+
+            if (cin.fail() || phanDu.find_first_not_of(" \t") != string::npos)
+                cout << "So kWh khong hop le\n";
+            else if (soDien < 0)
+                cout << "So kWh khong duoc am\n";
+            else if (soDien == 0)
+                cout << "Chua tieu thu kWh nao\n";
+            else if (soDien <= 50)
+                cout << "Bac 1, gia " << GIA1 << endl;
+            else if (soDien <= 100)
+                cout << "Bac 2, gia " << GIA2 << endl;
+            else
+                cout << "Bac 3, gia " << GIA3 << endl;
+            break;
+
+        case 0:
+            cout << "Tam biet\n";
+            break;
+
+        default:
+            cout << "Lua chon khong hop le\n";
+    }
+    return 0;
+}
